@@ -14,11 +14,19 @@ il risparmio ambientale (metriche ESG: CO₂ e acqua). Sito: renovasport.it.
 La radice `/` è "2 in 1": landing pubblica per gli anonimi, redirect al feed
 per gli autenticati (vedi `App.tsx`). **La landing ospita solo l'HERO** — è la
 schermata che si raggiunge dai motori di ricerca — mentre il racconto vive su
-una pagina per voce di menu: `/progetto` · `/come-funziona` ·
-`/come-misuriamo` · `/collabora` (⚠️ l'«Impatto» del menu sta su
-`/come-misuriamo` perché `/impatto` è già la dashboard dell'app). Header,
-footer, indice e navigazione «pagina seguente» stanno in
-`src/components/sito.tsx`, insieme alle costanti di contatto.
+una pagina per voce di menu: `/progetto` · `/societa` · `/famiglie` ·
+`/come-misuriamo`, più `/contatti` come uscita (⚠️ l'«Impatto» del menu sta
+su `/come-misuriamo` perché `/impatto` è già la dashboard dell'app; le
+vecchie `/come-funziona` e `/collabora` reindirizzano). Header, footer,
+indice e navigazione «pagina seguente» stanno in `src/components/sito.tsx`,
+insieme alle costanti di contatto.
+
+**Sito verticale sul calcio dilettantistico** (dic. 2026): renova si
+sviluppa durante un tirocinio nell'area CSR della LND. Il sito NON nomina né
+usa il logo di LND/FIGC come affiliazione finché non c'è un'autorizzazione
+scritta (citarli come fonte di un dato è ammesso). Niente inviti pubblici a
+partner esterni, niente visione B2B sul sito. Testi e vincoli in
+`CONTENUTISITO.md`, che fa anche da brief per un'eventuale riscrittura.
 
 **Due domini** (stesso bundle, `src/lib/app-url.ts`): la landing sta su
 renovasport.it, l'app su un dominio suo indicato da **`VITE_APP_URL`** (es.
@@ -81,14 +89,14 @@ src/
 ├─ contexts/     AuthContext.tsx — sessione + profilo (utente+società) +
 │                reset/aggiornamento password
 ├─ components/   sito.tsx (guscio del SITO pubblico: header/footer/nav +
-│                EMAIL/TELEFONO/SURVEY_URL), Layout (bottom-nav + badge chat non lette), ArticleCard,
+│                EMAIL/TELEFONO/CONTATTI), Layout (bottom-nav + badge chat non lette), ArticleCard,
 │                EsgBadge, MaterialeBlend (box materiale: etichetta L2 →
 │                manuale → tap L1), StatoBadge, GestioneStato (stato + conferma
 │                scambio), RecensioneScambio, Stelle, StoricoScambi,
 │                MetodologiaFAQ, Logo, ui.tsx (TextField/SelectField/
 │                PrimaryButton/banner), ...
 ├─ pages/        Landing (home pubblica: solo hero + indice), Progetto,
-│                ComeFunziona, ComeMisuriamo, Collabora (le 4 pagine del sito
+│                Societa, Famiglie, ComeMisuriamo, Contatti (le pagine del sito
 │                pubblico), Metodologia (documento metodologico
 │                integrale, pubblica su /metodologia; PDF scaricabile da
 │                public/metodologia-renova.pdf — aggiornare pagina e PDF

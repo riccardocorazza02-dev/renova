@@ -1,35 +1,39 @@
 import { Link } from 'react-router-dom'
 import { Logo } from '../components/Logo'
 import { RagnatelaSito } from '../components/RagnatelaSito'
-import { ArrowOutIcon, SURVEY_URL, SitoLayout } from '../components/sito'
+import { Fonte, SitoLayout } from '../components/sito'
 
 /* ──────────────────────────────────────────────────────────────────────────
-   HOME pubblica di Renova — è la schermata che si raggiunge dai motori di
-   ricerca, e ospita SOLO l'hero: occhiello, promessa, dati del sondaggio,
-   due porte d'azione soft e, in chiusura, la ragnatela delle pagine del sito
+   HOME pubblica di renova — è la schermata che si raggiunge dai motori di
+   ricerca, e ospita SOLO l'hero: occhiello, promessa, due porte d'azione
+   (società · famiglie), la striscia dei numeri del calcio dilettantistico e,
+   in chiusura, la ragnatela delle pagine del sito
    (`components/RagnatelaSito.tsx`).
 
    Il racconto vero e proprio vive nelle pagine dedicate, raggiungibili
    dall'header e dalla ragnatela qui sotto (vedi `components/sito.tsx`):
-   /progetto · /come-funziona · /come-misuriamo · /collabora
+   /progetto · /societa · /famiglie · /come-misuriamo (+ /contatti)
 
    Principio editoriale: il sito non converte, racconta. Nessuna CTA
    aggressiva; niente numeri che non vengano da una fonte dichiarata.
+   ⚠️ Il sito è verticale sul CALCIO DILETTANTISTICO ma non nomina né usa il
+   marchio di alcuna federazione o lega finché non c'è un'autorizzazione
+   scritta: i dati citati qui sotto sono citazioni di fonte, non affiliazione.
    ────────────────────────────────────────────────────────────────────────── */
 
-/** Dati dell'indagine esplorativa presso famiglie e tesserati (106 risposte). */
-const DATI_SONDAGGIO: Array<{ valore: string; testo: string }> = [
+/** Il calcio dilettantistico in tre numeri, tutti con fonte dichiarata. */
+const NUMERI_CALCIO: Array<{ valore: string; testo: string }> = [
   {
-    valore: '92%',
-    testo: 'degli intervistati è interessato a un servizio di scambio nel proprio club',
+    valore: '10.998',
+    testo: 'società di calcio dilettantistico, con 64.437 squadre',
   },
   {
-    valore: '55%',
-    testo: 'ogni stagione si ritrova materiale in buone condizioni rimasto inutilizzato',
+    valore: '752.447',
+    testo: 'giovani calciatori tesserati per l’attività di settore giovanile e scolastico',
   },
   {
-    valore: '58%',
-    testo: 'spende oltre 100 € a stagione solo in materiale sportivo',
+    valore: '232,80 €',
+    testo: 'all’anno per il corredo di un ragazzo che gioca a calcio: circa un quarto della spesa',
   },
 ]
 
@@ -52,47 +56,30 @@ function Hero() {
       <div className="mx-auto max-w-6xl px-5 py-12 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8 lg:py-20">
         {/* Colonna sinistra: promessa + porte d'azione */}
         <div>
-          <span className="eyebrow">Sostenibilità per lo sport dilettantistico</span>
+          <span className="eyebrow">Calcio dilettantistico · Riuso del materiale</span>
           <h1 className="mt-3 text-[34px] leading-[1.02] sm:text-[44px] lg:text-[52px]">
-            La piattaforma digitale che rimette in circolo il materiale sportivo di ASD e SSD.
+            Il materiale del calcio dilettantistico torna in campo.
           </h1>
           <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-ink-soft lg:text-[19px]">
-            renova permette ai tesserati di ASD e SSD di scambiarsi gratuitamente il materiale
-            sportivo ancora in buone condizioni. Un gesto semplice con un doppio effetto: abbassa
-            il costo dello sport per le famiglie ed evita un impatto ambientale che è già stato
-            prodotto a monte.
+            renova è la piattaforma con cui i tesserati delle società dilettantistiche si
+            scambiano gratuitamente scarpe, divise e attrezzatura ancora in buone condizioni. Le
+            famiglie spendono meno e ogni scambio riporta una stima prudenziale della CO₂ e
+            dell’acqua risparmiate rispetto a un acquisto nuovo.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
-              to="/come-funziona"
+              to="/societa"
               className="inline-flex items-center justify-center rounded-lg bg-eco px-7 py-4 text-[14px] lg:text-[16px] font-bold uppercase tracking-[0.06em] text-white shadow-sm transition hover:bg-eco-600 active:scale-[.99]"
             >
-              Scopri come funziona
+              Per le società
             </Link>
             <Link
-              to="/collabora"
+              to="/famiglie"
               className="inline-flex items-center justify-center rounded-lg border-[1.5px] border-ink px-7 py-4 text-[14px] lg:text-[16px] font-bold uppercase tracking-[0.06em] text-ink transition hover:bg-ink hover:text-paper active:scale-[.99]"
             >
-              Collabora con noi
+              Per le famiglie
             </Link>
-          </div>
-
-          {/* Porta secondaria per genitori/tesserati — subordinata */}
-          <div className="mt-5 rounded-xl border border-edge bg-eco-50/60 px-4 py-3.5 sm:max-w-md">
-            <p className="text-[13px] lg:text-[15px] text-ink-soft">
-              Sei un <span className="font-semibold text-ink">genitore o un tesserato</span>? La
-              tua opinione ci serve per costruire renova.
-            </p>
-            <a
-              href={SURVEY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-1.5 text-[13px] lg:text-[15px] font-bold text-eco-700 underline-offset-4 hover:underline"
-            >
-              Compila il sondaggio per le famiglie
-              <ArrowOutIcon />
-            </a>
           </div>
         </div>
 
@@ -105,7 +92,7 @@ function Hero() {
             {/* badge ESG fluttuante decorativo */}
             <div className="absolute -left-3 bottom-10 hidden rotate-[-4deg] rounded-xl border-[1.5px] border-ink bg-paper px-3 py-2 shadow-lg sm:block">
               <p className="text-[9px] font-bold uppercase tracking-[0.08em] text-ink-muted">
-                Risparmio misurato
+                Risparmio stimato
               </p>
               <p className="text-[15px] font-extrabold text-eco">CO₂ · Acqua · €</p>
             </div>
@@ -113,25 +100,25 @@ function Hero() {
         </div>
       </div>
 
-      {/* Striscia dati — indagine presso famiglie e tesserati */}
+      {/* Striscia dati — il calcio dilettantistico in numeri */}
       <div className="border-t-[1.5px] border-ink bg-eco-50/40">
         <div className="mx-auto max-w-6xl px-5 py-10 lg:px-8 lg:py-12">
-          <span className="eyebrow">Cosa ci hanno detto le famiglie</span>
+          <span className="eyebrow">Il calcio dilettantistico in numeri</span>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            {DATI_SONDAGGIO.map((d) => (
+            {NUMERI_CALCIO.map((d) => (
               <div key={d.testo} className="rounded-2xl border border-edge bg-paper p-5">
                 <p className="text-[40px] font-extrabold leading-none tracking-[-0.04em] text-eco">
                   {d.valore}
                 </p>
-                <p className="mt-3 text-[14px] leading-snug text-ink-soft">{d.testo}</p>
+                <p className="mt-3 text-[14px] lg:text-[16px] leading-snug text-ink-soft">{d.testo}</p>
               </div>
             ))}
           </div>
-          <p className="mt-4 text-[11px] leading-relaxed text-ink-muted">
-            Indagine esplorativa condotta presso i tesserati di due società di pallacanestro del
-            territorio bolognese (106 risposte, l’89% da genitori di tesserati). Rilevazione
-            circoscritta: indica una tendenza, non consente generalizzazione statistica.
-          </p>
+          <Fonte>
+            Fonti: FIGC, <i>Report Calcio 2025</i>, per società, squadre e giovani tesserati;
+            elaborazione su Federconsumatori (2023) per il corredo: 232,80 € su una spesa annua
+            di 910,80 € per un ragazzo fino ai 14 anni, con frequenza bisettimanale.
+          </Fonte>
         </div>
       </div>
     </section>

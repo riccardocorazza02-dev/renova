@@ -1,4 +1,5 @@
-import { SitoLayout, TestataPagina } from '../components/sito'
+import { Link } from 'react-router-dom'
+import { CONTATTI, SitoLayout, TestataPagina } from '../components/sito'
 import mockCodice from '../assets/mockups/06-codice.webp'
 import mockMarketplace from '../assets/mockups/01-marketplace.webp'
 import mockSocietario from '../assets/mockups/02-societario.webp'
@@ -7,23 +8,25 @@ import mockChat from '../assets/mockups/04-chat.webp'
 import mockImpatto from '../assets/mockups/05-impatto.webp'
 
 /* ──────────────────────────────────────────────────────────────────────────
-   /come-funziona — i quattro passaggi del servizio, dal codice di
-   attivazione alla dashboard d'impatto. Lente: il club.
-   Chiude con le due leve che spiegano perché un club sceglie Renova.
+   /societa — i quattro passaggi del servizio visti dalla società, dal
+   codice di attivazione al riepilogo d'impatto. Poi: cosa la società NON
+   deve fare, cosa riceve, e l'invito a lasciare un contatto.
+   (Ex /come-funziona: la vecchia rotta reindirizza qui, vedi App.tsx.)
    ────────────────────────────────────────────────────────────────────────── */
 
-export function ComeFunziona() {
+export function Societa() {
   return (
     <SitoLayout>
       <section className="border-b-[1.5px] border-ink">
         <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-20">
           <TestataPagina
-            occhiello="Come funziona"
-            titolo={<>Dall’attivazione al primo scambio, in pochi tap.</>}
+            occhiello="Per le società"
+            titolo={<>Alla società si chiede una cosa sola.</>}
           >
             <p>
-              Il club fa una cosa sola; tutto il resto lo gestiscono le famiglie in autonomia. Ecco
-              come funziona in 4 semplici step:
+              Distribuire un codice di accesso ai propri tesserati. Pubblicare, accordarsi e
+              scambiare lo fanno le famiglie in autonomia; alla società arriva il riepilogo
+              dell’impatto. Ecco il percorso in quattro passaggi.
             </p>
           </TestataPagina>
 
@@ -31,12 +34,12 @@ export function ComeFunziona() {
             {/* Step 1 */}
             <StepRow
               n="1"
-              title="Il club attiva renova"
-              body="Il club aderisce al servizio e riceve un codice di attivazione da distribuire ai propri tesserati. Da qui in poi gli sforzi organizzativi della società sono finiti."
+              title="La società attiva renova"
+              body="La società aderisce e riceve un codice di accesso da distribuire ai propri tesserati, per esempio con il materiale d’inizio stagione o nel gruppo delle famiglie. Da qui in poi il suo lavoro organizzativo è finito."
               mock={
                 <MockupPhone
                   src={mockCodice}
-                  alt="Schermata dell'app renova con il codice di attivazione del club"
+                  alt="Schermata dell'app renova con il codice di attivazione della società"
                   className="max-w-[230px]"
                 />
               }
@@ -50,7 +53,7 @@ export function ComeFunziona() {
               n="3"
               reverse
               title="Si accordano e scambiano, gratis"
-              body="Tramite la chat integrata i tesserati si organizzano in autonomia e si scambiano il materiale di persona, gratuitamente. La valutazione delle condizioni e l’accordo finale restano in capo a chi scambia, che si incontra di persona e verifica l’oggetto prima di prenderlo: il club non si fa garante dei singoli scambi."
+              body="Tramite la chat integrata i tesserati si organizzano in autonomia e si scambiano il materiale di persona, gratuitamente. La valutazione delle condizioni e l’accordo finale restano in capo a chi scambia, che si incontra di persona e verifica l’oggetto prima di prenderlo: la società non si fa garante dei singoli scambi."
               mock={
                 <MockupPhone
                   src={mockChat}
@@ -63,8 +66,8 @@ export function ComeFunziona() {
             {/* Step 4 */}
             <StepRow
               n="4"
-              title="Il club vede l’impatto"
-              body="Una dashboard mostra al club il risparmio economico generato per le famiglie e il materiale rimesso in circolo, con le metriche ambientali (CO₂ e acqua risparmiate). Dati pronti da usare in ogni momento."
+              title="La società vede l’impatto"
+              body="Nell’app, la sezione Impatto mostra il totale degli scambi conclusi nella società: capi rimessi in circolo, risparmio per le famiglie, CO₂ e acqua evitate. È un dato aggregato e anonimo, che cresce a ogni scambio."
               mock={
                 <MockupPhone
                   src={mockImpatto}
@@ -77,7 +80,7 @@ export function ComeFunziona() {
         </div>
       </section>
 
-      <ValorePerIlClub />
+      <ValorePerLaSocieta />
     </SitoLayout>
   )
 }
@@ -182,7 +185,7 @@ function Step2() {
             <figcaption className="mt-3 text-[13px] lg:text-[15px] leading-snug text-ink-soft">
               <span className="font-bold text-eco-700">Feed societario</span>
               <br />
-              Articoli col logo societario, visibili solo ai tesserati del club.
+              Articoli col logo societario, visibili solo ai tesserati della società.
             </figcaption>
           </figure>
 
@@ -195,8 +198,7 @@ function Step2() {
             <figcaption className="mt-3 text-[13px] lg:text-[15px] leading-snug text-ink-soft">
               <span className="font-bold text-ink">Feed pubblico</span>
               <br />
-              Articoli senza logo, aperti ai praticanti dello stesso sport nella stessa area
-              geografica.
+              Articoli senza logo, aperti ai calciatori delle società della stessa area.
             </figcaption>
           </figure>
         </div>
@@ -248,29 +250,68 @@ function StepNumber({ n }: { n: string }) {
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   Perché un club sceglie Renova — le due leve, ridotte all'osso
+   Cosa la società non deve fare · cosa riceve · invito al contatto
    ════════════════════════════════════════════════════════════════════════ */
 
-function ValorePerIlClub() {
+/** Le attività che renova NON chiede alla società: è l'argomento che toglie
+ *  l'obiezione «non abbiamo tempo né persone». */
+const NON_DEVE: string[] = [
+  'raccogliere o custodire il materiale',
+  'fare da intermediaria tra le famiglie',
+  'gestire pagamenti: nell’app non passa denaro',
+  'garantire i singoli scambi, che restano tra chi li fa',
+]
+
+function ValorePerLaSocieta() {
   return (
     <section className="border-b-[1.5px] border-ink bg-eco-50/40">
       <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-16">
         <span className="eyebrow">Il valore per la società</span>
         <h2 className="mt-2 text-[28px] leading-tight sm:text-[34px]">
-          Perché un club dovrebbe scegliere renova
+          Nessun carico in più, un servizio in più.
         </h2>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+        <div className="mt-8 rounded-2xl border-[1.5px] border-ink bg-paper p-6 lg:p-7">
+          <h3 className="text-[17px] leading-snug lg:text-[20px]">La società non deve:</h3>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {NON_DEVE.map((t) => (
+              <li key={t} className="flex gap-2 text-[14px] lg:text-[16px] leading-relaxed text-ink-soft">
+                <span aria-hidden="true" className="font-bold text-eco">—</span>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-4 grid gap-4 lg:grid-cols-3">
           <Leva
             icon={<BoltIcon />}
-            title="Zero sforzo organizzativo"
-            body="Il club distribuisce un codice e si prende i meriti; a pubblicare, accordarsi e scambiare sono i tesserati. Nessun carico sulla segreteria."
+            title="Un servizio concreto alle famiglie"
+            body="Il costo del materiale è una delle domande che le famiglie fanno a ogni stagione. Con renova la società ha una risposta pratica, che non pesa sulla segreteria."
           />
           <Leva
             icon={<PeopleIcon />}
-            title="Retention e recruiting"
-            body="Gli scambi avvengono di persona: ogni passaggio di materiale è un’occasione di incontro che costruisce community. Un club che fa risparmiare e crea relazioni è un club a cui ci si iscrive e in cui si resta."
+            title="Relazioni dentro la società"
+            body="Gli scambi avvengono di persona, spesso al campo. Ogni passaggio di materiale è un’occasione di contatto tra famiglie di squadre e annate diverse."
           />
+          <Leva
+            icon={<LeafIcon />}
+            title="Dati d’impatto propri"
+            body="Capi rimessi in circolo, risparmio delle famiglie, CO₂ e acqua stimate con metodo pubblico: numeri che la società può usare nella propria comunicazione. Dopo una stagione, anche per pianificare gli acquisti."
+          />
+        </div>
+
+        <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-xl text-[16px] lg:text-[18px] leading-relaxed text-ink-soft">
+            La tua società è interessata? Lasciaci un contatto: ti scriviamo quando sarà
+            possibile attivare renova nella tua zona.
+          </p>
+          <Link
+            to={CONTATTI}
+            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-eco px-7 py-4 text-[14px] lg:text-[16px] font-bold uppercase tracking-[0.06em] text-white shadow-sm transition hover:bg-eco-600 active:scale-[.99]"
+          >
+            Lascia un contatto
+          </Link>
         </div>
       </div>
     </section>
@@ -309,6 +350,20 @@ function PeopleIcon() {
         stroke="currentColor"
         strokeWidth="1.8"
         strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+function LeafIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden="true">
+      <path
+        d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15Zm0 0 7-7"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   )

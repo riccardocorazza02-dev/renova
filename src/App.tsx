@@ -9,10 +9,11 @@ import { ProtectedRoute } from './components/ProtectedRoute'
 import { Layout } from './components/Layout'
 import { Landing } from './pages/Landing'
 import { Progetto } from './pages/Progetto'
-import { ComeFunziona } from './pages/ComeFunziona'
+import { Societa } from './pages/Societa'
+import { Famiglie } from './pages/Famiglie'
 import { ComeMisuriamo } from './pages/ComeMisuriamo'
-import { Collabora } from './pages/Collabora'
-import { PAGINE_SITO, COOKIE_POLICY, PRIVACY_POLICY } from './components/sito'
+import { Contatti } from './pages/Contatti'
+import { PAGINE_SITO, CONTATTI, COOKIE_POLICY, PRIVACY_POLICY } from './components/sito'
 import { Metodologia } from './pages/Metodologia'
 import { CookiePolicy } from './pages/CookiePolicy'
 import { PrivacyPolicy } from './pages/PrivacyPolicy'
@@ -73,7 +74,7 @@ function Home() {
  * servito ai crawler prima che parta il JS (per questo va tenuto identico nei
  * due posti).
  */
-const TITOLO_LANDING = 'renova — Economia circolare digitale per lo sport dilettantistico'
+const TITOLO_LANDING = 'renova — Il materiale del calcio dilettantistico torna in campo'
 
 function useTitoloScheda() {
   const { pathname } = useLocation()
@@ -88,6 +89,10 @@ function useTitoloScheda() {
     }
     if (pathname === PRIVACY_POLICY) {
       document.title = 'Informativa sulla privacy · renova'
+      return
+    }
+    if (pathname === CONTATTI) {
+      document.title = 'Contatti · renova'
       return
     }
     const pagina = PAGINE_SITO.find((p) => p.to === pathname)
@@ -108,9 +113,13 @@ export default function App() {
           ⚠️ L'«Impatto» del menu sta su /come-misuriamo perché /impatto è già
           la dashboard dell'app. */}
       <Route path="/progetto" element={<Progetto />} />
-      <Route path="/come-funziona" element={<ComeFunziona />} />
+      <Route path="/societa" element={<Societa />} />
+      <Route path="/famiglie" element={<Famiglie />} />
+      {/* Rotte del sito precedente: restano valide per i link già in giro. */}
+      <Route path="/come-funziona" element={<Navigate to="/societa" replace />} />
       <Route path="/come-misuriamo" element={<ComeMisuriamo />} />
-      <Route path="/collabora" element={<Collabora />} />
+      <Route path={CONTATTI} element={<Contatti />} />
+      <Route path="/collabora" element={<Navigate to={CONTATTI} replace />} />
 
       {/* Documento metodologico integrale — pubblico, senza login. */}
       <Route path="/metodologia" element={<Metodologia />} />

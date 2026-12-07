@@ -11,7 +11,7 @@ import { APP_URL, HA_APP_DEDICATA } from '../lib/app-url'
    motori di ricerca e deve dire il progetto in un colpo d'occhio. Il resto
    del racconto vive su una pagina per voce di menu:
 
-     /progetto · /come-funziona · /come-misuriamo · /collabora
+       /progetto · /societa · /famiglie · /come-misuriamo  (+ /contatti)
 
    Diversamente dalla web-app (solo mobile), il sito è RESPONSIVE.
 
@@ -39,8 +39,6 @@ export const COOKIE_POLICY = '/cookie-policy'
  */
 export const PRIVACY_POLICY = '/privacy-policy'
 export const TELEFONO: string = '+39 370 3238359'
-export const SURVEY_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSdNT_K8-4KZXxYKkiOF8XfazyFLKiXhI0UqRbH6oXrYuDSowg/viewform'
 /** Documento metodologico integrale, scaricabile (in `public/`). */
 export const PDF_METODOLOGIA = '/metodologia-renova.pdf'
 
@@ -55,21 +53,34 @@ export type PaginaSito = {
   sommario: string
 }
 
-/** Ordine narrativo del sito: menu, card della home e «pagina seguente». */
+/** Pagina contatti: fuori da `PAGINE_SITO` (non è una tappa del racconto
+ *  ma la sua uscita), raggiungibile dal bottone dell'header, dal footer e dal
+ *  blocco «Continua» dell'ultima pagina. */
+export const CONTATTI = '/contatti'
+
+/** Ordine narrativo del sito: menu, ragnatela della home e «pagina seguente».
+ *  ⚠️ Le voci sono QUATTRO: la ragnatela della home ha quattro bolle. */
 export const PAGINE_SITO: PaginaSito[] = [
   {
     to: '/progetto',
-    label: 'Perché renova',
-    titolo: 'Perché renova',
+    label: 'Il progetto',
+    titolo: 'Il progetto · renova',
     sommario:
-      'Il costo che nessuno copre, l’impatto già pagato, la nostra missione e gli obiettivi dell’Agenda 2030 che presidiamo.',
+      'Perché il corredo è la voce di spesa che nessuno copre, cosa fa renova e quali obiettivi dell’Agenda 2030 presidia.',
   },
   {
-    to: '/come-funziona',
-    label: 'Come funziona',
-    titolo: 'Come funziona · renova',
+    to: '/societa',
+    label: 'Per le società',
+    titolo: 'Per le società · renova',
     sommario:
-      'Dall’attivazione del club al primo scambio, in quattro passaggi. Uno solo compete alla società.',
+      'Alla società si chiede una cosa sola: distribuire un codice. Cosa non deve fare e cosa riceve in cambio.',
+  },
+  {
+    to: '/famiglie',
+    label: 'Per le famiglie',
+    titolo: 'Per famiglie e tesserati · renova',
+    sommario:
+      'Come si pubblica, si cerca e si scambia il materiale, gratis e di persona. E come farlo in sicurezza.',
   },
   {
     to: '/come-misuriamo',
@@ -77,13 +88,6 @@ export const PAGINE_SITO: PaginaSito[] = [
     titolo: 'Impatto: come lo misuriamo · renova',
     sommario:
       'Come stimiamo il beneficio ambientale di ogni scambio, perché lo sottostimiamo apposta e dove dichiariamo i limiti.',
-  },
-  {
-    to: '/collabora',
-    label: 'Collabora',
-    titolo: 'Costruiamo la rete insieme · renova',
-    sommario:
-      'Club, federazioni, amministrazioni, ETS, aziende: la rete si costruisce un nodo alla volta.',
   },
 ]
 
@@ -153,10 +157,10 @@ function SitoHeader() {
 
         <div className="flex items-center gap-3">
           <Link
-            to="/collabora"
+            to={CONTATTI}
             className="hidden rounded-lg bg-eco px-4 py-2.5 text-[12px] lg:text-[13px] font-bold uppercase tracking-[0.06em] text-white shadow-sm transition hover:bg-eco-600 active:scale-[.99] sm:inline-flex"
           >
-            Collabora con noi
+            Contatti
           </Link>
           {/* «Accedi» porta all'APP, che vive su un dominio suo
               (VITE_APP_URL): si apre in una nuova scheda così il sito resta
@@ -201,11 +205,11 @@ function SitoHeader() {
               </Link>
             ))}
             <Link
-              to="/collabora"
+              to={CONTATTI}
               onClick={chiudi}
               className="mt-2 rounded-lg bg-eco px-4 py-3 text-center text-[13px] lg:text-[15px] font-bold uppercase tracking-[0.06em] text-white"
             >
-              Collabora con noi
+              Contatti
             </Link>
           </nav>
         </div>
@@ -217,14 +221,21 @@ function SitoHeader() {
 /**
  * Il racconto è spezzato su più pagine: in fondo a ciascuna si offre la
  * successiva, così la lettura di seguito resta possibile. Il percorso è
- * LINEARE, non circolare: sull'ultima pagina (Collabora, la pagina di
- * conversione) il blocco non compare — chi arriva lì è al termine.
+ * LINEARE, non circolare: l'ultima pagina del racconto rimanda ai Contatti,
+ * e sui Contatti (fuori da `PAGINE_SITO`) il blocco non compare.
  */
+const USCITA: PaginaSito = {
+  to: CONTATTI,
+  label: 'Contatti',
+  titolo: 'Contatti · renova',
+  sommario: 'La tua società è interessata a renova? Lasciaci un contatto.',
+}
+
 function ProssimaPagina() {
   const { pathname } = useLocation()
   const i = PAGINE_SITO.findIndex((p) => p.to === pathname)
-  if (i === -1 || i === PAGINE_SITO.length - 1) return null
-  const prossima = PAGINE_SITO[i + 1]
+  if (i === -1) return null
+  const prossima = i === PAGINE_SITO.length - 1 ? USCITA : PAGINE_SITO[i + 1]
 
   return (
     <section className="border-t-[1.5px] border-ink bg-eco-50/40">
@@ -271,6 +282,9 @@ export function SitoFooter() {
             ))}
             <Link to="/metodologia" className="transition hover:text-ink">
               Metodologia d’impatto
+            </Link>
+            <Link to={CONTATTI} className="transition hover:text-ink">
+              Contatti
             </Link>
           </nav>
           <div className="space-y-2 text-[13px] lg:text-[15px]">
@@ -319,7 +333,7 @@ export function SitoFooter() {
               </Link>
             </div>
             <p className="text-center text-[11px] lg:text-[12px] text-ink-muted sm:text-right">
-              © 2026 renova · Economia circolare per lo sport dilettantistico · {SITO}
+              © 2026 renova · Riuso del materiale nel calcio dilettantistico · {SITO}
             </p>
           </div>
         </div>
