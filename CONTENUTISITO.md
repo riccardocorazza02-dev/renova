@@ -1,29 +1,40 @@
-# Contenuti del sito Renova — brutta copia editabile
+# Contenuti del sito renova — brief editabile
 
 > **Come usare questo file.**
-> Qui sotto trovi *tutto il testo* che compare sul sito pubblico di Renova.
-> Modifica liberamente il testo **dentro le sezioni**, poi rimandami questo file:
-> lo riporto io sul sito senza che tu tocchi il codice.
+> Qui sotto c'è *tutto il testo* del sito pubblico di renova, versione
+> **verticale sul calcio dilettantistico** (dicembre 2026). Serve a due cose:
+> 1. modificare i testi senza toccare il codice (si cambia qui, poi si riporta
+>    sul sito);
+> 2. fare da **brief** per chi riscriverà il sito: struttura, messaggi, fonti e
+>    vincoli sono tutti qui, indipendenti dal codice attuale.
 >
 > Regole per non rompere nulla:
 > - Cambia solo il testo, **non** le etichette tipo `[H1]`, `[BOTTONE]`, `### …`.
-> - I valori tra `« »` (es. `«+39 370 3238359»`) sono dati/contatti: cambiali pure.
-> - Dove c'è scritto `(placeholder)` è un testo provvisorio in attesa di dati reali.
-> - I "mockup" (il telefonino disegnato nell'hero) contengono testo finto d'esempio:
->   lo trovi in fondo, nella sezione **MOCKUP**.
+> - I valori tra `« »` sono dati/contatti: cambiali pure.
+> - Ogni numero ha la sua fonte nella stessa pagina: se cambi un numero, cambia
+>   anche la fonte.
 >
-> **Struttura del sito.** La home (`/`) ospita **solo l'hero**: è la
-> schermata che si raggiunge cercando il sito su Google. Il resto del racconto
-> sta su **quattro pagine dedicate**, raggiungibili dal menu in alto e dalla
-> **ragnatela interattiva** in fondo alla home (la scena animata con il
-> marchio al centro e quattro bolle numerate):
+> **Struttura del sito.** La home (`/`) ospita **solo l'hero** e i numeri del
+> calcio dilettantistico. Il racconto sta su **quattro pagine** (menu e
+> ragnatela della home) più una pagina **Contatti** che chiude il percorso:
 >
-> | Voce di menu | Indirizzo | Sezione di questo file |
-> |---|---|---|
-> | Perché renova | `/progetto` | §3 |
-> | Come funziona | `/come-funziona` | §4 |
-> | Impatto | `/come-misuriamo` | §5 |
-> | Collabora | `/collabora` | §6 |
+> | Voce di menu | Indirizzo | Pubblico | Sezione di questo file |
+> |---|---|---|---|
+> | Il progetto | `/progetto` | dirigenti, istituzioni | §3 |
+> | Per le società | `/societa` | dirigenti e segreterie | §4 |
+> | Per le famiglie | `/famiglie` | genitori e tesserati | §4b |
+> | Impatto | `/come-misuriamo` | chi verifica il metodo | §5 |
+> | Contatti (bottone in alto) | `/contatti` | società interessate | §6 |
+>
+> Le vecchie rotte `/come-funziona` e `/collabora` reindirizzano a `/societa`
+> e `/contatti`.
+>
+> **Vincoli aperti (dicembre 2026)** — da sciogliere con verifiche, non con i testi:
+> - nome e logo LND/FIGC: **non usati** finché non c'è un'autorizzazione scritta;
+> - titolare del trattamento dei dati: da definire → privacy policy NON
+>   pubblicabile (segnaposti `[DA COMPLETARE]`);
+> - contatti (email, telefono personale): da decidere chi risponde;
+> - perimetro territoriale delle prime società: da decidere.
 
 ---
 
@@ -38,15 +49,15 @@
     file, non viceversa. Il sito pubblico vive in cinque file di pagina più un
     guscio comune:
       • src/components/sito.tsx   → header, footer, «Continua», costanti
-      • src/pages/Landing.tsx     → home (hero + indice)
+      • src/pages/Landing.tsx     → home (hero + numeri del calcio)
       • src/pages/Progetto.tsx    → /progetto
-      • src/pages/ComeFunziona.tsx→ /come-funziona
+      • src/pages/Societa.tsx     → /societa (ex /come-funziona, che reindirizza)
+      • src/pages/Famiglie.tsx    → /famiglie
       • src/pages/ComeMisuriamo.tsx → /come-misuriamo (voce di menu «Impatto»)
-      • src/pages/Collabora.tsx   → /collabora (form + contatti)
+      • src/pages/Contatti.tsx    → /contatti (ex /collabora, che reindirizza)
       • src/components/RagnatelaSito.tsx → la scena animata in fondo alla home
-      • src/components/RagnatelaRete.tsx → la scena animata di /collabora
-      • src/components/ragnatela.ts → impianto comune alle due scene (misure,
-        bracci, anello): è geometria, NON contiene testo
+      • src/components/ragnatela.ts → impianto della scena (misure, bracci,
+        anello): è geometria, NON contiene testo
     La pagina /metodologia (documento metodologico integrale) NON è governata
     da questo file: vive in src/pages/Metodologia.tsx e va aggiornata insieme
     al PDF in public/metodologia-renova.pdf. Stesso discorso per le due
@@ -59,7 +70,7 @@
     Mappa sezione .md → codice:
       • §1 HEADER            → `SitoHeader` in components/sito.tsx (voci nav, bottone, «Accedi»)
       • §2 HOME · Hero       → `Hero()` in pages/Landing.tsx
-      • §2 HOME · Striscia   → array `DATI_SONDAGGIO` + nota, in pages/Landing.tsx
+      • §2 HOME · Striscia   → array `NUMERI_CALCIO` + fonte, in pages/Landing.tsx
       • §2 HOME · Ragnatela  → `RagnatelaSito()` in components/RagnatelaSito.tsx
                                (testi del centro e delle bolle); i nomi delle
                                sezioni vengono da `PAGINE_SITO` in sito.tsx
@@ -70,14 +81,13 @@
                                blocco «Continua»)
       • §3 IL PROGETTO       → pages/Progetto.tsx: `CosaE()` (+ array `NUMERI_SISTEMA`),
                                `MissionVision()`, `Agenda2030()` (+ array `SDG`)
-      • §4 COME FUNZIONA     → pages/ComeFunziona.tsx: `ComeFunziona()`,
-                               `StepRow`/`Step2`, `ValorePerIlClub()`
+      • §4 PER LE SOCIETÀ    → pages/Societa.tsx: `Societa()`, `StepRow`/`Step2`,
+                               `ValorePerLaSocieta()` (+ array `NON_DEVE`)
+      • §4b PER LE FAMIGLIE  → pages/Famiglie.tsx: array `PASSI`, `SICUREZZA`, `FAQ`
       • §5 IMPATTO           → pages/ComeMisuriamo.tsx: array `METODO`,
                                `Equivalenze()`, `LeggiMetodologia()`
-      • §6 COLLABORA         → pages/Collabora.tsx: `Invito()`, `FormClub()`,
-                               `FormEnte()` (array `TIPI_ENTE`), `Contatti()`;
-                               la rete disegnata è `RagnatelaRete()` in
-                               components/RagnatelaRete.tsx (array `NODI`)
+      • §6 CONTATTI          → pages/Contatti.tsx: `Contatti()`, `FormClub()`,
+                               `ContattiDiretti()
       • §7 FOOTER            → `SitoFooter` in components/sito.tsx (i link alle
                                due informative usano le costanti
                                `PRIVACY_POLICY` e `COOKIE_POLICY`)
@@ -85,7 +95,7 @@
 
  3. DATI GLOBALI (§"Dati globali", valori tra « »): sono le costanti in cima a
     src/components/sito.tsx → `EMAIL`, `EMAIL_PRIVACY`, `SITO`, `TELEFONO`,
-    `SURVEY_URL`, `PDF_METODOLOGIA`. Se cambiano nel .md, aggiorna quelle
+    `PDF_METODOLOGIA`, `CONTATTI`. Se cambiano nel .md, aggiorna quelle
     costanti (compaiono in più punti: footer, contatti, mailto dei form).
     ⚠️ `EMAIL_PRIVACY` non compare sul sito pubblico: è la casella per
     l'esercizio dei diritti GDPR, usata dalle due informative.
@@ -104,7 +114,11 @@
     mostrato sul sito ha la sua fonte dichiarata in pagina. Se l'utente cambia
     un numero senza cambiare la fonte, segnalaglielo invece di pubblicare in
     silenzio. Non inventare dati, non gonfiare la traction: il progetto non ha
-    ancora utenti reali e il sito lo dice apertamente.
+    ancora utenti reali: il sito non dichiara società aderenti, partner o
+    affiliazioni che non esistono.
+    ⚠️ MARCHI: il sito NON nomina né usa il logo di LND/FIGC (o di altre
+    federazioni/leghe) come affiliazione finché non c'è un'autorizzazione
+    scritta. Citare un loro report come FONTE di un dato è ammesso.
 
  7. MOCKUP: nell'hero della home il telefonino è DISEGNATO in codice
     (`FeedMock`, `FEED_ITEMS`, `PhoneHeader`, `BottomNav` in Landing.tsx) ed è
@@ -136,10 +150,12 @@
         dentro le altre modifiche non collegate presenti nel working tree;
       • messaggio di commit chiaro in italiano (es. "Sito: aggiorna copy da
         CONTENUTI-SITO.md");
-      • `git push` sul branch `main` (il deploy del sito online parte da `main`).
-    Il push è ATTESO di default per questi aggiornamenti di contenuto: non serve
-    richiederlo ogni volta. Se però il working tree è in uno stato ambiguo o ci
-    sono conflitti, fermati e chiedi conferma all'utente prima di pushare.
+      • push su un BRANCH dedicato e Pull Request verso `main` (il deploy del
+        sito online parte da `main`: il merge lo decide l'utente). Regola
+        aggiornata a dicembre 2026, da quando renova si sviluppa dentro un
+        contesto istituzionale: niente push diretti su `main`.
+    Se il working tree è in uno stato ambiguo o ci sono conflitti, fermati e
+    chiedi conferma all'utente prima di pushare.
 
  ═══════════════════════════════════════════════════════════════════════════ -->
 
@@ -149,25 +165,24 @@
 
 - **Email:** «info@renovasport.it»
 - **Email privacy** *(non compare sul sito: la usano solo le due informative)*: «privacy@renovasport.it»
-- **Telefono:** «+39 370 3238359»
+- **Telefono:** «+39 370 3238359» *(numero personale: da decidere se resta)*
 - **Sito:** «renovasport.it»
-- **Link sondaggio famiglie:** «https://docs.google.com/forms/d/e/1FAIpQLSdNT_K8-4KZXxYKkiOF8XfazyFLKiXhI0UqRbH6oXrYuDSowg/viewform»
 - **Documento metodologico (PDF):** «/metodologia-renova.pdf»
 
 ### Titolo che appare su Google (home)
 
-[TITOLO SCHEDA] renova — Economia circolare digitale per lo sport dilettantistico
-[DESCRIZIONE] renova è la piattaforma che rimette in circolo il materiale sportivo ancora buono: i tesserati di ASD e SSD se lo scambiano gratuitamente, e ogni scambio misura il risparmio economico e l'impatto ambientale evitato (CO2 e acqua).
+[TITOLO SCHEDA] renova — Il materiale del calcio dilettantistico torna in campo
+[DESCRIZIONE] renova è la piattaforma con cui i tesserati delle società di calcio dilettantistico si scambiano gratuitamente scarpe, divise e attrezzatura ancora in buone condizioni, con una stima prudenziale della CO2 e dell'acqua risparmiate.
 
 ---
 
 ## 1 · HEADER (barra in alto, uguale su tutte le pagine)
 
-- [VOCE MENU] Perché renova
-- [VOCE MENU] Come funziona
+- [VOCE MENU] Il progetto
+- [VOCE MENU] Per le società
+- [VOCE MENU] Per le famiglie
 - [VOCE MENU] Impatto
-- [VOCE MENU] Collabora
-- [BOTTONE] Collabora con noi
+- [BOTTONE] Contatti
 - [LINK] Accedi
 
 ---
@@ -176,95 +191,87 @@
 
 ### Hero
 
-[OCCHIELLO] Sostenibilità per lo sport dilettantistico
+[OCCHIELLO] Calcio dilettantistico · Riuso del materiale
 
-[H1] La piattaforma digitale che rimette in circolo il materiale sportivo di ASD e SSD.
+[H1] Il materiale del calcio dilettantistico torna in campo.
 
 [PARAGRAFO]
-renova permette ai tesserati di ASD e SSD di scambiarsi gratuitamente il materiale sportivo ancora in buone condizioni. Un gesto semplice con un doppio effetto: abbassa il costo dello sport per le famiglie ed evita un impatto ambientale che è già stato prodotto a monte.
+renova è la piattaforma con cui i tesserati delle società dilettantistiche si scambiano gratuitamente scarpe, divise e attrezzatura ancora in buone condizioni. Le famiglie spendono meno e ogni scambio riporta una stima prudenziale della CO₂ e dell'acqua risparmiate rispetto a un acquisto nuovo.
 
-[BOTTONE PRINCIPALE] Scopri come funziona → porta a «Come funziona»
-[BOTTONE SECONDARIO] Collabora con noi → porta a «Collabora»
-
-[RIQUADRO SECONDARIO]
-Sei un **genitore o un tesserato**? La tua opinione ci serve per costruire renova.
-[LINK] Compila il sondaggio per le famiglie
+[BOTTONE PRINCIPALE] Per le società → porta a «Per le società»
+[BOTTONE SECONDARIO] Per le famiglie → porta a «Per le famiglie»
 
 [BADGE DECORATIVO sul mockup]
-- Risparmio misurato
+- Risparmio stimato
 - CO₂ · Acqua · €
 
-### Striscia dati (dal sondaggio famiglie/tesserati)
+### Striscia dati
 
-[OCCHIELLO] Cosa ci hanno detto le famiglie
+[OCCHIELLO] Il calcio dilettantistico in numeri
 
-- [DATO 1] **92%** — degli intervistati è interessato a un servizio di scambio nel proprio club
-- [DATO 2] **55%** — ogni stagione si ritrova materiale in buone condizioni rimasto inutilizzato
-- [DATO 3] **58%** — spende oltre 100 € a stagione solo in materiale sportivo
+- [DATO 1] **10.998** — società di calcio dilettantistico, con 64.437 squadre
+- [DATO 2] **752.447** — giovani calciatori tesserati per l'attività di settore giovanile e scolastico
+- [DATO 3] **232,80 €** — all'anno per il corredo di un ragazzo che gioca a calcio: circa un quarto della spesa
 
-[NOTA FONTE] Indagine esplorativa condotta presso i tesserati di due società di pallacanestro del territorio bolognese (106 risposte, l'89% da genitori di tesserati). Rilevazione circoscritta: indica una tendenza, non consente generalizzazione statistica.
+[NOTA FONTE] Fonti: FIGC, *Report Calcio 2025*, per società, squadre e giovani tesserati; elaborazione su Federconsumatori (2023) per il corredo: 232,80 € su una spesa annua di 910,80 € per un ragazzo fino ai 14 anni, con frequenza bisettimanale.
+
+> ⚠️ I dati FIGC sono ripresi dal CSR Report LND 2024/25, che li cita dal
+> *Report Calcio 2025*. Prima della pubblicazione definitiva verificarli
+> sulla fonte primaria (figc.it) e controllare che 10.998 sia il numero delle
+> società dilettantistiche e non del totale.
+>
+> Tolto rispetto alla versione precedente: il riquadro «Compila il sondaggio
+> per le famiglie» e la striscia «Cosa ci hanno detto le famiglie» (indagine
+> su due società di basket bolognesi: non rappresentativa del calcio).
 
 ### Ragnatela delle pagine (scena animata in fondo alla home)
 
-> Al posto delle vecchie card c'è una **scena interattiva**: il marchio renova
-> al centro, quattro bracci animati e quattro bolle numerate (una per pagina),
-> collegate da un anello tratteggiato. Le bolle sono cliccabili.
-
-[TITOLO NASCOSTO — letto solo da screen reader e motori di ricerca]
-renova, per intero: le quattro sezioni del sito
+[TITOLO NASCOSTO] renova, per intero: le quattro sezioni del sito
 
 **Al centro**
 - [MARCHIO] renova
-- [BOTTONE] Scopri di più → porta a «Perché renova»
+- [BOTTONE] Scopri di più → porta a «Il progetto»
 - [RIGA SOTTO IL BOTTONE] Quattro sezioni, un solo filo
 
-**Le quattro bolle** *(numero + nome della sezione; «Vai qui →» compare al passaggio del cursore)*
-- 01 · Perché renova
-- 02 · Come funziona
-- 03 · Impatto
-- 04 · Collabora
-- [DICITURA AL PASSAGGIO DEL CURSORE] Vai qui
+**Le quattro bolle** *(i sommari compaiono anche nel blocco «Continua»)*
 
-> ⚠️ I quattro sommari qui sotto NON sono più visibili sulla home: la bolla
-> mostra solo il nome della sezione. Restano però in **tre punti**: la
-> descrizione vocale della bolla (screen reader), il blocco «Continua» in fondo
-> a ogni pagina e — solo il titolo — il footer. Cambiandoli qui cambiano
-> ovunque.
+**01 — Il progetto**
+Perché il corredo è la voce di spesa che nessuno copre, cosa fa renova e quali obiettivi dell'Agenda 2030 presidia.
 
-**01 — Perché renova**
-Il costo che nessuno copre, l'impatto già pagato, la nostra missione e gli obiettivi dell'Agenda 2030 che presidiamo.
+**02 — Per le società**
+Alla società si chiede una cosa sola: distribuire un codice. Cosa non deve fare e cosa riceve in cambio.
 
-**02 — Come funziona**
-Dall'attivazione del club al primo scambio, in quattro passaggi. Uno solo compete alla società.
+**03 — Per le famiglie**
+Come si pubblica, si cerca e si scambia il materiale, gratis e di persona. E come farlo in sicurezza.
 
-**03 — Impatto**
+**04 — Impatto**
 Come stimiamo il beneficio ambientale di ogni scambio, perché lo sottostimiamo apposta e dove dichiariamo i limiti.
 
-**04 — Collabora**
-Club, federazioni, amministrazioni, ETS, aziende: la rete si costruisce un nodo alla volta.
+> ⚠️ Le bolle sono QUATTRO per costruzione: una quinta pagina di racconto
+> richiede di ridisegnare la scena. Contatti sta fuori dalla ragnatela.
 
 ---
 
-## 3 · PERCHÉ RENOVA (`/progetto`)
+## 3 · IL PROGETTO (`/progetto`)
 
-### 3a · Che cos'è renova
+### 3a · Il problema e la soluzione
 
-[OCCHIELLO] Perché renova
+[OCCHIELLO] Il progetto
 
-[H1] Un costo che nessuno copre, un impatto già pagato.
+[H1] Il corredo è la voce che nessuno copre.
 
 [PARAGRAFO 1]
-Lo sport dilettantistico italiano non è un fenomeno di nicchia: 107.804 enti, 12,3 milioni di tesserati, due bambini su tre tra i 6 e i 14 anni. È una delle reti sociali più estese del Paese — e ogni stagione vi circola una quantità enorme di materiale tecnico. Per le famiglie quel materiale pesa circa il 25% della spesa annua nei principali sport di squadra, ed è l'unica voce priva di qualsiasi sostegno pubblico: i voucher coprono l'iscrizione, non il corredo.
+Il calcio dilettantistico è la base della piramide del calcio italiano: 10.998 società, 64.437 squadre, più di un milione di atleti, di cui oltre 750.000 giovani. Per una famiglia, il corredo di un ragazzo che gioca a calcio vale in media 232,80 € l'anno su 910,80 € di spesa complessiva: circa un quarto, la quota più alta tra i tre principali sport di squadra. Ed è l'unica voce priva di sostegno pubblico: i voucher coprono l'iscrizione, non il materiale.
 
 [PARAGRAFO 2]
-Ogni capo sportivo porta con sé un impatto ambientale — CO₂ e acqua — già interamente prodotto nel momento in cui è stato fabbricato. Buttarlo quando è ancora buono spreca due volte: i soldi delle famiglie e le risorse spese per produrlo. Su una scala come questa, riportare in circolo anche solo una parte di quel materiale significa un risparmio concreto per le famiglie e un impatto ambientale evitato che non è teorico: è la somma di gesti che già accadono ogni giorno — solo in modo disordinato, ristretto alle conoscenze di ciascuno e invisibile. renova li rende un sistema.
+Scarpe che dopo una stagione non calzano più, divise superate dalla crescita, parastinchi e borse rimasti in un armadio: ogni capo porta con sé un impatto ambientale, CO₂ e acqua, già prodotto quando è stato fabbricato. Il materiale passa già da una famiglia all'altra, ma solo tra chi si conosce e senza lasciare traccia. renova trasforma questi passaggi in un sistema, dentro la società e tra le società vicine, e ne misura l'effetto.
 
 [GRAFICA NUMERI DI SISTEMA]
-- **107.804** — *enti sportivi* — iscritti al Registro nazionale con almeno un tesseramento attivo (2024).
-- **12,3** — *milioni di tesserati* — in Italia; nella fascia 6-14 anni la copertura arriva al 63,2% dei residenti.
-- **~25%** — *della spesa annua* — è il peso del materiale tecnico nei tre principali sport di squadra: l'unica voce senza alcun sostegno pubblico.
+- **10.998** — *società* — di calcio dilettantistico, con 64.437 squadre e 1.117.179 atleti.
+- **752.447** — *giovani calciatori* — tesserati per l'attività di settore giovanile e scolastico: il pubblico che cresce e cambia taglia ogni stagione.
+- **~25%** — *della spesa annua* — è il corredo nel calcio (232,80 € su 910,80 €): la quota più alta tra i tre principali sport di squadra, e l'unica senza sostegno pubblico.
 
-[NOTA FONTE] Fonti: Istituto per il Credito Sportivo e Culturale & Sport e Salute, *Rapporto Sport 2025* (dati 2024) per enti e tesserati; elaborazione su Federconsumatori (2023) per l'incidenza del corredo sulla spesa annua.
+[NOTA FONTE] Fonti: FIGC, *Report Calcio 2025*, per società, squadre, atleti e giovani tesserati; elaborazione su Federconsumatori (2023) per il costo annuo di corso e corredo di un ragazzo fino ai 14 anni, con frequenza bisettimanale.
 
 [H2] renova rimette in circolo quel materiale.
 
@@ -272,29 +279,31 @@ Ogni capo sportivo porta con sé un impatto ambientale — CO₂ e acqua — gi�
 I tesserati pubblicano ciò che non usano più, chi cerca un articolo lo trova nel catalogo, si accordano tramite la chat interna e se lo scambiano di persona, gratuitamente. La piattaforma non ospita denaro, non movimenta merce e non chiede alla società alcuna attività di gestione.
 
 **Bacino 1**
-- [TITOLO] Materiale col logo del club
-- [TESTO] Divise, tute e abbigliamento con il marchio della società restano visibili ai soli tesserati di quel club: un capo che porta i colori di una società non ha mercato fuori da lì.
+- [TITOLO] Materiale col logo della società
+- [TESTO] Divise, tute e abbigliamento con il marchio della società restano visibili ai soli tesserati di quella società: un capo che porta i colori di un club non ha mercato fuori da lì.
 
 **Bacino 2**
 - [TITOLO] Materiale neutro
-- [TESTO] Calzature, protezioni, abbigliamento tecnico senza marchio e borse circolano fra i praticanti dello stesso sport nella stessa area geografica. È ciò che rende il servizio utile anche alla società piccola.
+- [TESTO] Scarpe, parastinchi, abbigliamento tecnico senza marchio e borse circolano fra i calciatori delle società della stessa area. È ciò che rende il servizio utile anche alla società piccola.
 
-### 3b · Mission & Vision
+### 3b · Missione e direzione
 
-[OCCHIELLO] Mission & Vision
+[OCCHIELLO] Missione e direzione
 
 **Blocco missione**
 - [TITOLO] La nostra missione
-- [TESTO] Ridurre l'impatto ambientale dello sport dilettantistico attraverso l'economia circolare e, nello stesso gesto, alleggerire il costo di chi lo pratica — intervenendo proprio dove nessun sostegno pubblico arriva: la spesa per il materiale. Ogni capo che torna in campo invece di restare in un armadio è una risorsa non sprecata e una barriera in meno all'accesso allo sport. Facciamo funzionare come sistema ciò che oggi accade solo per prossimità, nel raggio delle conoscenze di ciascuno.
+- [TESTO] Ridurre l'impatto ambientale del calcio dilettantistico attraverso il riuso e, nello stesso gesto, alleggerire il costo di chi lo pratica — intervenendo proprio dove nessun sostegno pubblico arriva: la spesa per il materiale. Ogni capo che torna in campo invece di restare in un armadio è una risorsa non sprecata e una barriera in meno all'accesso allo sport. Facciamo funzionare come sistema ciò che oggi accade solo per prossimità, nel raggio delle conoscenze di ciascuno.
 
-**Blocco visione** *(banda scura — è dichiarata come direzione futura, non come funzione già attiva)*
-- [ETICHETTA] Direzione futura
-- [TITOLO] La nostra visione
-- [TESTO] renova nasce come scambio, ma guarda a qualcosa di più ambizioso: fare della sostenibilità un vantaggio concreto per ogni attore che entra nella rete — non un dovere da assolvere, ma una convenienza.
+**Blocco direzione** *(banda scura)*
+- [ETICHETTA] Dove porta
+- [TITOLO] Dati che il movimento può usare
+- [TESTO 1] Ogni scambio concluso lascia un dato: un capo rimesso in circolo, un risparmio per una famiglia, una stima di CO₂ e acqua evitate. Sommati, scambio per scambio e con un metodo pubblico, diventano indicatori che una società può usare nella propria comunicazione e che il movimento può riportare nei propri report di sostenibilità.
+- [TESTO 2] Dopo una stagione di dati, la società sa anche quanto materiale torna in circolo e può tenerne conto quando pianifica gli acquisti della stagione successiva.
 
-Immaginiamo una rete in cui chi rimette in circolo il proprio materiale riceve qualcosa in cambio: dagli sconti dei partner fino a borse che alleggeriscono il costo dello sport. Una rete in cui il club che si impegna sul serio trova in quell'impegno una leva per attrarre sponsor e sostegno; in cui l'azienda che collabora dà alle proprie iniziative di sostenibilità una sostanza misurabile, fatta di dati e non di dichiarazioni; in cui gli enti del terzo settore ampliano il proprio raggio d'azione digitalizzando la rete che già animano.
-
-È un obiettivo che si raggiunge in un solo modo: costruendo, un nodo alla volta, una rete in cui la sostenibilità conviene a chi la pratica.
+> Tolto rispetto alla versione precedente: la «visione» con sconti dei
+> partner, borse, sponsor e aziende. Resta nei documenti interni; torna sul
+> sito solo se e quando viene fatta propria dall'organizzazione che sviluppa
+> il progetto.
 
 ### 3c · renova e l'Agenda 2030
 
@@ -328,7 +337,7 @@ Abbassare il costo del corredo abbassa una delle barriere che tengono i ragazzi 
 → *Funzione: scambio gratuito che riduce la spesa delle famiglie.*
 
 **SDG 10 · Ridurre le disuguaglianze**
-Il beneficio economico va dove serve di più: alle famiglie con meno risorse. Il feed pubblico territoriale allarga le occasioni di scambio anche ai club più piccoli.
+Il beneficio economico va dove serve di più: alle famiglie con meno risorse. Il feed pubblico territoriale allarga le occasioni di scambio anche alle società più piccole.
 → *Funzione: gratuità + circolazione territoriale del materiale neutro.*
 
 **SDG 12 · Consumo e produzione responsabili**
@@ -340,8 +349,8 @@ Ogni scambio evita la CO₂ legata alla produzione di un capo nuovo. Non lo dici
 → *Funzione: stima d'impatto per articolo + dashboard.*
 
 **SDG 17 · Partnership per gli obiettivi**
-Nessun impatto di scala si costruisce da soli. renova è pensata come nodo di una rete di club, istituzioni ed enti che condividono l'obiettivo.
-→ *Funzione: apertura dell'ecosistema a partner di ogni tipo.*
+Nessun impatto di scala si costruisce da soli. renova è pensata per funzionare dentro le strutture che il calcio dilettantistico ha già: le società e la rete territoriale che le organizza.
+→ *Funzione: attivazione tramite le società, con un codice di accesso.*
 
 > Ogni scheda mostra l'**icona ufficiale ONU** dell'obiettivo, presa da
 > `public/sdg/sdg-03.png` … `sdg-17.png` e usata intera.
@@ -350,46 +359,110 @@ Nessun impatto di scala si costruisce da soli. renova è pensata come nodo di un
 
 ---
 
-## 4 · COME FUNZIONA (`/come-funziona`)
+## 4 · PER LE SOCIETÀ (`/societa`)
 
-[OCCHIELLO] Come funziona
+[OCCHIELLO] Per le società
 
-[H1] Dall'attivazione al primo scambio, in pochi tap.
+[H1] Alla società si chiede una cosa sola.
 
-[PARAGRAFO] Il club fa una cosa sola; tutto il resto lo gestiscono le famiglie in autonomia. Ecco come funziona in 4 semplici step:
+[PARAGRAFO] Distribuire un codice di accesso ai propri tesserati. Pubblicare, accordarsi e scambiare lo fanno le famiglie in autonomia; alla società arriva il riepilogo dell'impatto. Ecco il percorso in quattro passaggi.
 
 **Step 1**
-- [TITOLO] Il club attiva renova
-- [TESTO] Il club aderisce al servizio e riceve un codice di attivazione da distribuire ai propri tesserati. Da qui in poi gli sforzi organizzativi della società sono finiti.
+- [TITOLO] La società attiva renova
+- [TESTO] La società aderisce e riceve un codice di accesso da distribuire ai propri tesserati, per esempio con il materiale d'inizio stagione o nel gruppo delle famiglie. Da qui in poi il suo lavoro organizzativo è finito.
 
 **Step 2**
 - [TITOLO] I tesserati entrano nel marketplace
 - [TESTO] Con il codice, le famiglie accedono al marketplace e pubblicano in pochi tap il materiale che non usano più. Lo stesso feed si divide automaticamente in due viste, in base alla presenza o meno del logo della società.
 - [DIDASCALIA mockup centrale] **Marketplace** — Un solo posto dove pubblicare e cercare.
-- [DIDASCALIA feed societario] **Feed societario** — Articoli col logo societario, visibili solo ai tesserati del club.
-- [DIDASCALIA feed pubblico] **Feed pubblico** — Articoli senza logo, aperti ai praticanti dello stesso sport nella stessa area geografica.
+- [DIDASCALIA feed societario] **Feed societario** — Articoli col logo societario, visibili solo ai tesserati della società.
+- [DIDASCALIA feed pubblico] **Feed pubblico** — Articoli senza logo, aperti ai calciatori delle società della stessa area.
 
 **Step 3**
 - [TITOLO] Si accordano e scambiano, gratis
-- [TESTO] Tramite la chat integrata i tesserati si organizzano in autonomia e si scambiano il materiale di persona, gratuitamente. La valutazione delle condizioni e l'accordo finale restano in capo a chi scambia, che si incontra di persona e verifica l'oggetto prima di prenderlo: il club non si fa garante dei singoli scambi.
+- [TESTO] Tramite la chat integrata i tesserati si organizzano in autonomia e si scambiano il materiale di persona, gratuitamente. La valutazione delle condizioni e l'accordo finale restano in capo a chi scambia, che si incontra di persona e verifica l'oggetto prima di prenderlo: la società non si fa garante dei singoli scambi.
 
 **Step 4**
-- [TITOLO] Il club vede l'impatto
-- [TESTO] Una dashboard mostra al club il risparmio economico generato per le famiglie e il materiale rimesso in circolo, con le metriche ambientali (CO₂ e acqua risparmiate). Dati pronti da usare in ogni momento.
+- [TITOLO] La società vede l'impatto
+- [TESTO] Nell'app, la sezione Impatto mostra il totale degli scambi conclusi nella società: capi rimessi in circolo, risparmio per le famiglie, CO₂ e acqua evitate. È un dato aggregato e anonimo, che cresce a ogni scambio.
 
-### Perché un club sceglie renova
+### Il valore per la società
 
 [OCCHIELLO] Il valore per la società
 
-[H2] Perché un club dovrebbe scegliere renova
+[H2] Nessun carico in più, un servizio in più.
+
+[RIQUADRO] La società non deve:
+- raccogliere o custodire il materiale
+- fare da intermediaria tra le famiglie
+- gestire pagamenti: nell'app non passa denaro
+- garantire i singoli scambi, che restano tra chi li fa
 
 **Leva 1**
-- [TITOLO] Zero sforzo organizzativo
-- [TESTO] Il club distribuisce un codice e si prende i meriti; a pubblicare, accordarsi e scambiare sono i tesserati. Nessun carico sulla segreteria.
+- [TITOLO] Un servizio concreto alle famiglie
+- [TESTO] Il costo del materiale è una delle domande che le famiglie fanno a ogni stagione. Con renova la società ha una risposta pratica, che non pesa sulla segreteria.
 
 **Leva 2**
-- [TITOLO] Retention e recruiting
-- [TESTO] Gli scambi avvengono di persona: ogni passaggio di materiale è un'occasione di incontro che costruisce community. Un club che fa risparmiare e crea relazioni è un club a cui ci si iscrive e in cui si resta.
+- [TITOLO] Relazioni dentro la società
+- [TESTO] Gli scambi avvengono di persona, spesso al campo. Ogni passaggio di materiale è un'occasione di contatto tra famiglie di squadre e annate diverse.
+
+**Leva 3**
+- [TITOLO] Dati d'impatto propri
+- [TESTO] Capi rimessi in circolo, risparmio delle famiglie, CO₂ e acqua stimate con metodo pubblico: numeri che la società può usare nella propria comunicazione. Dopo una stagione, anche per pianificare gli acquisti.
+
+[CHIUSURA] La tua società è interessata? Lasciaci un contatto: ti scriviamo quando sarà possibile attivare renova nella tua zona.
+[BOTTONE] Lascia un contatto → porta a «Contatti»
+
+---
+
+## 4b · PER LE FAMIGLIE (`/famiglie`)
+
+[OCCHIELLO] Per famiglie e tesserati
+
+[H1] Quello che non serve più a te, serve a qualcuno in squadra.
+
+[PARAGRAFO] Scarpe diventate piccole, una tuta di due stagioni fa, i parastinchi dell'anno scorso. Con renova li passi a un'altra famiglia della tua società o della tua zona, e trovi quello che ti serve senza comprarlo nuovo. Gratis, di persona.
+
+**Passo 1 — Entra con il codice della tua società**
+Il codice te lo dà la società. Ti registri con la tua email, confermi l'indirizzo e sei dentro: vedi il materiale della tua società e quello delle società vicine.
+
+**Passo 2 — Pubblica quello che non usi più**
+Una foto, la categoria, la taglia e le condizioni. Se fotografi l'etichetta, l'app legge di cosa è fatto il capo e calcola la stima dell'impatto evitato. La foto dell'etichetta resta sul tuo telefono.
+
+**Passo 3 — Cerca e chiedi**
+Sfoglia il catalogo e scrivi a chi ha pubblicato con la chat dell'app. Il materiale con il logo della società lo vedono solo i tesserati della tua società; quello senza logo circola anche tra le società della zona.
+
+**Passo 4 — Incontratevi e scambiate**
+Lo scambio avviene di persona ed è gratuito. Chi ha pubblicato lo segna come concluso: da quel momento il risparmio e l'impatto evitato entrano nel conto tuo e della tua società.
+
+### Scambiare in sicurezza
+
+[OCCHIELLO] Scambiare in sicurezza
+[H2] Quattro regole semplici.
+- Incontratevi in un luogo frequentato, meglio se al campo, prima o dopo l'allenamento.
+- Guarda il materiale prima di prenderlo: l'accordo finale è tra voi due, la società non garantisce i singoli scambi.
+- Se il tesserato è minorenne, la registrazione e gli scambi li fa un genitore.
+- Non condividere in chat dati che non servono allo scambio (indirizzi, documenti, dati dei figli).
+
+> ⚠️ La regola sui minori è un'indicazione d'uso: oggi l'app NON verifica
+> l'età né collega l'account del minore a un genitore (la privacy policy in
+> bozza lo prevede). Da allineare prima di attivare società reali.
+
+### Domande frequenti
+
+**È davvero gratis?**
+Sì. renova non chiede nulla né a chi pubblica né a chi riceve, e nell'app non passa denaro. Il valore in euro che vedi su ogni articolo è il risparmio stimato rispetto a un acquisto nuovo, non un prezzo.
+
+**La mia società non ha renova. Posso usarlo lo stesso?**
+Per entrare serve il codice di una società aderente. Se vuoi che la tua società lo attivi, puoi segnalarcelo dalla pagina Contatti.
+
+**Cosa vuol dire «CO₂ ≥ 9 kg»?**
+È la stima, prudenziale, della CO₂ legata alla produzione delle fibre di quel capo: quella che si evita se il capo riusato sostituisce un acquisto nuovo. Il segno «≥» indica che il valore reale è con ogni probabilità più alto. Il metodo è spiegato nella pagina Impatto.
+
+**Chi vede quello che pubblico?**
+Il materiale con il logo della società solo i tesserati della tua società; quello senza logo anche i tesserati delle altre società della zona. Il tuo nome utente lo scegli tu e puoi cambiarlo dalle impostazioni.
+
+[NOTA FONTE] Le stime d'impatto seguono il documento metodologico pubblico di renova, consultabile dalla pagina Impatto.
 
 ---
 
@@ -408,7 +481,7 @@ Dire «riusare fa bene all'ambiente» è facile. Metterci un numero onesto è un
 
 **Punto 02**
 - [TITOLO] Stima a livelli di confidenza crescente
-- [TESTO] Livello 0 (profilo prudenziale di categoria) e Livello 1 (blend selezionato dall'utente) sono attivi; il Livello 2 (riconoscimento fotografico dell'etichetta) è progettato per il futuro. In mancanza di prova, assumiamo sempre la fibra a impatto più basso.
+- [TESTO] Tutti e tre i livelli sono attivi: Livello 0 (profilo prudenziale di categoria), Livello 1 (blend selezionato dall'utente) e Livello 2 (composizione letta dalla foto dell'etichetta, direttamente sul dispositivo dell'utente, e da lui confermata). In mancanza di prova, assumiamo sempre la fibra a impatto più basso.
 
 **Punto 03**
 - [TITOLO] Lacune dichiarate, non colmate con numeri inventati
@@ -446,105 +519,62 @@ Dire «riusare fa bene all'ambiente» è facile. Metterci un numero onesto è un
 
 ---
 
-## 6 · COLLABORA — «Costruiamo la rete insieme» (`/collabora`)
-
-[OCCHIELLO] Collabora
-
-[H1] renova cresce con chi vuole costruirla.
-
-[PARAGRAFO]
-renova non è solo per i club. È pensata per aprirsi a chiunque possa contribuire a rimettere in circolo il materiale sportivo e a diffondere una cultura della sostenibilità nello sport: federazioni, amministrazioni locali, enti del terzo settore, produttori, aziende di software gestionali. Se vedi un punto di contatto tra la tua realtà e la nostra, parliamone: **la rete si costruisce un nodo alla volta.**
-
-[GRAFICA RETE — ragnatela animata: «renova» al centro, cinque bolle attorno]
-
-> Stessa scena della home, ma qui le bolle **non sono cliccabili** (non c'è una
-> pagina per ogni attore: la porta d'ingresso sono i form qui sotto). Sono
-> **cinque** e non sei: produttori e software gestionali stanno insieme in
-> «Imprese private». L'ordine è orario, a partire dall'alto. La riga piccola è
-> la didascalia, nascosta sugli schermi più stretti.
-
-- **Club ASD e SSD** — dove la rete comincia
-- **Federazioni** — regole e diffusione
-- **Imprese private** — produttori e software gestionali
-- **Terzo settore** — accesso e inclusione
-- **Amministrazioni** — territorio e impianti
-
-### I due form
-
-[OCCHIELLO] Scrivici
-
-[H2] Due strade, stessa porta.
-
-**Form A**
-- [OCCHIELLO] Sei un club
-- [TITOLO] Porta renova fra i tuoi tesserati
-- [CAMPI]
-  - Nome (obbligatorio)
-  - Club / società (obbligatorio)
-  - Ruolo
-  - Email (obbligatorio)
-  - Telefono (obbligatorio)
-  - Messaggio (opzionale) — placeholder: "Domande, dubbi, curiosità…"
-- [BOTTONE INVIO] Porta renova nel tuo club
-
-**Form B**
-- [OCCHIELLO] Sei un altro tipo di ente
-- [TITOLO] Proponici una collaborazione
-- [CAMPI]
-  - Nome (obbligatorio)
-  - Ente / organizzazione (obbligatorio)
-  - Tipo di ente (menu a tendina: Federazione · Pubblica amministrazione · Terzo settore · Azienda · Altro)
-  - Email (obbligatorio)
-  - Come vorresti collaborare — placeholder: "Raccontaci il punto di contatto che vedi con la tua realtà…"
-- [BOTTONE INVIO] Proponi una collaborazione
-
-[NOTA SOTTO I FORM] Inviando il form aprirai la tua email con i dati già compilati.
-
-### Contatti
+## 6 · CONTATTI (`/contatti`)
 
 [OCCHIELLO] Contatti
 
-[H2] Parliamone.
+[H1] Portare renova nella propria società.
 
-[PARAGRAFO] Raccontaci della tua realtà, porta alla luce dubbi e curiosità, o aiutaci con suggerimenti che migliorino il servizio.
+[PARAGRAFO] Se la tua società è interessata a renova, lasciaci un contatto: ti scriviamo quando sarà possibile attivarlo nella tua zona. Per domande o segnalazioni puoi usare lo stesso modulo.
 
-[CONTATTI DIRETTI]
+**Modulo (uno solo)**
+- [OCCHIELLO] Per le società
+- [TITOLO] La tua società è interessata
+- [CAMPI] Nome* · Società* · Comune della società* · Ruolo in società · Email* · Telefono · Messaggio (opzionale, placeholder "Domande, dubbi, curiosità…")
+- [BOTTONE INVIO] Invia
+- [NOTA] Inviando il modulo aprirai la tua email con i dati già compilati.
+
+### Contatti diretti
+
+[OCCHIELLO] Contatti
+[H2] Contatti diretti.
+[PARAGRAFO] Per domande sul servizio, sul metodo di misura dell'impatto o per segnalare un problema nell'app.
 - Email: «info@renovasport.it»
 - Telefono: «+39 370 3238359»
 - Sito: «renovasport.it»
+
+> Tolto rispetto alla versione precedente (`/collabora`): l'invito a
+> federazioni, amministrazioni, imprese ed enti del terzo settore, la
+> ragnatela degli «attori della rete» e il secondo modulo «Proponici una
+> collaborazione». Le collaborazioni istituzionali non passano da un form
+> pubblico.
 
 ---
 
 ## 7 · FOOTER (piè di pagina, uguale su tutte le pagine)
 
-[MAPPA DEL SITO] Perché renova · Come funziona · Impatto · Collabora · Metodologia d'impatto
+[MAPPA DEL SITO] Il progetto · Per le società · Per le famiglie · Impatto · Metodologia d'impatto · Contatti
 
 [RECAPITI] «info@renovasport.it» · «+39 370 3238359» · «renovasport.it»
 
 [INFORMATIVE, ultima riga] Privacy policy · Cookie policy
 
 > Le due informative devono restare raggiungibili con un clic da qualsiasi
-> pagina (art. 13 GDPR per la privacy, Linee guida Garante 231/2021 per i
-> cookie): non toglierle dal footer. Il loro TESTO non si governa da questo
+> pagina: non toglierle dal footer. Il loro TESTO non si governa da questo
 > file — vedi `src/pages/PrivacyPolicy.tsx` e `src/pages/CookiePolicy.tsx`.
 
-[COPYRIGHT] © 2026 renova · Economia circolare per lo sport dilettantistico · renovasport.it
+[COPYRIGHT] © 2026 renova · Riuso del materiale nel calcio dilettantistico · renovasport.it
 
 ---
 
-## 8 · «CONTINUA» (in fondo a ogni pagina, non alla home)
+## 8 · «CONTINUA» (in fondo a ogni pagina del racconto)
 
 [ETICHETTA] Continua
-[TITOLO] *(nome della pagina successiva — vedi §2, card dell'indice)*
-[TESTO] *(sommario della pagina successiva — vedi §2, card dell'indice)*
+[TITOLO] *(nome della pagina successiva)*
+[TESTO] *(sommario della pagina successiva — vedi §2, bolle)*
 [BOTTONE] Vai
 
-> ⚠️ Il blocco «Continua» compare in fondo a *Perché renova*, *Come funziona* e
-> *Impatto*, ma **NON** su *Collabora*: Collabora è la pagina di conversione
-> (form + contatti) e chiude il percorso, quindi non deve rimandare oltre.
-> Lato codice: non renderizzare `ProssimaPagina` su `/collabora`.
-
-L'ordine di lettura è lineare: Perché renova → Come funziona → Impatto → Collabora. Collabora è l'ultima pagina e non rimanda oltre: chi arriva qui è al termine del percorso.
+L'ordine di lettura è lineare: Il progetto → Per le società → Per le famiglie → Impatto → Contatti. In fondo a «Impatto» il blocco porta a Contatti, con il testo: «La tua società è interessata a renova? Lasciaci un contatto.» Su Contatti il blocco non compare.
 
 ---
 

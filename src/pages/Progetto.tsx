@@ -1,10 +1,10 @@
 import { Fonte, SitoLayout, TestataPagina } from '../components/sito'
 
 /* ──────────────────────────────────────────────────────────────────────────
-   /progetto — Cosa è Renova · Mission & Vision · Renova e l'Agenda 2030.
-   Lente: tutti gli stakeholder, con un occhio di riguardo a chi legge da
-   istituzione (LND) o da ente no-profit (RigeneraSport): visione, impatto
-   sistemico, onestà del metodo.
+   /progetto — Il problema nel calcio dilettantistico · cosa fa renova ·
+   missione e direzione · renova e l'Agenda 2030.
+   Lente: dirigenti di società e chi legge da istituzione sportiva. Registro
+   istituzionale; nessuna affiliazione dichiarata finché non è autorizzata.
 
    Tutti i numeri di questa pagina hanno una fonte dichiarata sotto la
    grafica: nessun dato inventato, nessuna traction gonfiata.
@@ -14,23 +14,23 @@ import { Fonte, SitoLayout, TestataPagina } from '../components/sito'
 const SDG_GUIDELINES_URL =
   'https://www.un.org/sustainabledevelopment/wp-content/uploads/2019/01/SDG_Guidelines_AUG_2019_Final.pdf'
 
-/** I numeri di sistema, resi come grafica-dato (§2a). */
+/** I numeri di sistema, resi come grafica-dato: solo calcio dilettantistico. */
 const NUMERI_SISTEMA: Array<{ valore: string; unita: string; testo: string }> = [
   {
-    valore: '107.804',
-    unita: 'enti sportivi',
-    testo: 'iscritti al Registro nazionale con almeno un tesseramento attivo (2024).',
+    valore: '10.998',
+    unita: 'società',
+    testo: 'di calcio dilettantistico, con 64.437 squadre e 1.117.179 atleti.',
   },
   {
-    valore: '12,3',
-    unita: 'milioni di tesserati',
-    testo: 'in Italia; nella fascia 6-14 anni la copertura arriva al 63,2% dei residenti.',
+    valore: '752.447',
+    unita: 'giovani calciatori',
+    testo: 'tesserati per l’attività di settore giovanile e scolastico: il pubblico che cresce e cambia taglia ogni stagione.',
   },
   {
     valore: '~25%',
     unita: 'della spesa annua',
     testo:
-      'è il peso del materiale tecnico nei tre principali sport di squadra: l’unica voce senza alcun sostegno pubblico.',
+      'è il corredo nel calcio (232,80 € su 910,80 €): la quota più alta tra i tre principali sport di squadra, e l’unica senza sostegno pubblico.',
   },
 ]
 
@@ -63,7 +63,7 @@ const SDG: Array<{
     icona: 'sdg-10.png',
     titolo: 'Ridurre le disuguaglianze',
     testo:
-      'Il beneficio economico va dove serve di più: alle famiglie con meno risorse. Il feed pubblico territoriale allarga le occasioni di scambio anche ai club più piccoli.',
+      'Il beneficio economico va dove serve di più: alle famiglie con meno risorse. Il feed pubblico territoriale allarga le occasioni di scambio anche alle società più piccole.',
     funzione: 'gratuità + circolazione territoriale del materiale neutro.',
   },
   {
@@ -90,8 +90,8 @@ const SDG: Array<{
     icona: 'sdg-17.png',
     titolo: 'Partnership per gli obiettivi',
     testo:
-      'Nessun impatto di scala si costruisce da soli. renova è pensata come nodo di una rete di club, istituzioni ed enti che condividono l’obiettivo.',
-    funzione: 'apertura dell’ecosistema a partner di ogni tipo.',
+      'Nessun impatto di scala si costruisce da soli. renova è pensata per funzionare dentro le strutture che il calcio dilettantistico ha già: le società e la rete territoriale che le organizza.',
+    funzione: 'attivazione tramite le società, con un codice di accesso.',
   },
 ]
 
@@ -114,25 +114,24 @@ function CosaE() {
     <section className="border-b-[1.5px] border-ink">
       <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-20">
         <TestataPagina
-          occhiello="Perché renova"
-          titolo={<>Un costo che nessuno copre, un impatto già pagato.</>}
+          occhiello="Il progetto"
+          titolo={<>Il corredo è la voce che nessuno copre.</>}
         >
           <p>
-            Lo sport dilettantistico italiano non è un fenomeno di nicchia: 107.804 enti, 12,3
-            milioni di tesserati, due bambini su tre tra i 6 e i 14 anni. È una delle reti sociali
-            più estese del Paese — e ogni stagione vi circola una quantità enorme di materiale
-            tecnico. Per le famiglie quel materiale pesa circa il 25% della spesa annua nei
-            principali sport di squadra, ed è l’unica voce priva di qualsiasi sostegno pubblico: i
-            voucher coprono l’iscrizione, non il corredo.
+            Il calcio dilettantistico è la base della piramide del calcio italiano: 10.998
+            società, 64.437 squadre, più di un milione di atleti, di cui oltre 750.000 giovani.
+            Per una famiglia, il corredo di un ragazzo che gioca a calcio vale in media 232,80 €
+            l’anno su 910,80 € di spesa complessiva: circa un quarto, la quota più alta tra i tre
+            principali sport di squadra. Ed è l’unica voce priva di sostegno pubblico: i voucher
+            coprono l’iscrizione, non il materiale.
           </p>
           <p>
-            Ogni capo sportivo porta con sé un impatto ambientale — CO₂ e acqua — già interamente
-            prodotto nel momento in cui è stato fabbricato. Buttarlo quando è ancora buono spreca
-            due volte: i soldi delle famiglie e le risorse spese per produrlo. Su una scala come
-            questa, riportare in circolo anche solo una parte di quel materiale significa un
-            risparmio concreto per le famiglie e un impatto ambientale evitato che non è teorico: è
-            la somma di gesti che già accadono ogni giorno — solo in modo disordinato, ristretto
-            alle conoscenze di ciascuno e invisibile. renova li rende un sistema.
+            Scarpe che dopo una stagione non calzano più, divise superate dalla crescita,
+            parastinchi e borse rimasti in un armadio: ogni capo porta con sé un impatto
+            ambientale, CO₂ e acqua, già prodotto quando è stato fabbricato. Il materiale passa
+            già da una famiglia all’altra, ma solo tra chi si conosce e senza lasciare traccia.
+            renova trasforma questi passaggi in un sistema, dentro la società e tra le società
+            vicine, e ne misura l’effetto.
           </p>
         </TestataPagina>
 
@@ -151,9 +150,9 @@ function CosaE() {
           ))}
         </div>
         <Fonte>
-          Fonti: Istituto per il Credito Sportivo e Culturale &amp; Sport e Salute,{' '}
-          <i>Rapporto Sport 2025</i> (dati 2024) per enti e tesserati; elaborazione su
-          Federconsumatori (2023) per l’incidenza del corredo sulla spesa annua.
+          Fonti: FIGC, <i>Report Calcio 2025</i>, per società, squadre, atleti e giovani
+          tesserati; elaborazione su Federconsumatori (2023) per il costo annuo di corso e
+          corredo di un ragazzo fino ai 14 anni, con frequenza bisettimanale.
         </Fonte>
 
         {/* La soluzione + i due bacini di circolazione */}
@@ -172,13 +171,13 @@ function CosaE() {
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-0">
             <Bacino
-              titolo="Materiale col logo del club"
-              testo="Divise, tute e abbigliamento con il marchio della società restano visibili ai soli tesserati di quel club: un capo che porta i colori di una società non ha mercato fuori da lì."
+              titolo="Materiale col logo della società"
+              testo="Divise, tute e abbigliamento con il marchio della società restano visibili ai soli tesserati di quella società: un capo che porta i colori di un club non ha mercato fuori da lì."
               accento="eco"
             />
             <Bacino
               titolo="Materiale neutro"
-              testo="Calzature, protezioni, abbigliamento tecnico senza marchio e borse circolano fra i praticanti dello stesso sport nella stessa area geografica. È ciò che rende il servizio utile anche alla società piccola."
+              testo="Scarpe, parastinchi, abbigliamento tecnico senza marchio e borse circolano fra i calciatori delle società della stessa area. È ciò che rende il servizio utile anche alla società piccola."
               accento="ink"
             />
           </div>
@@ -221,15 +220,14 @@ function MissionVision() {
   return (
     <section className="border-b-[1.5px] border-ink bg-eco-50/40">
       <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-20">
-        <span className="eyebrow">Mission &amp; Vision</span>
+        <span className="eyebrow">Missione e direzione</span>
 
         <div className="mt-6 grid gap-4 lg:grid-cols-2 lg:gap-6">
           {/* Missione — ciò che il servizio fa già */}
           <div className="flex flex-col justify-center rounded-2xl border-[1.5px] border-ink bg-paper p-6 lg:p-8">
             <h2 className="text-[24px] leading-tight sm:text-[28px]">La nostra missione</h2>
             <p className="mt-4 text-[16px] leading-relaxed text-ink-soft lg:text-[19px]">
-              Ridurre l’impatto ambientale dello sport dilettantistico attraverso l’economia
-              circolare e, nello stesso gesto, alleggerire il costo di chi lo pratica —
+              Ridurre l’impatto ambientale del calcio dilettantistico attraverso il riuso e, nello stesso gesto, alleggerire il costo di chi lo pratica —
               intervenendo proprio dove nessun sostegno pubblico arriva: la spesa per il materiale.
               Ogni capo che torna in campo invece di restare in un armadio è una risorsa non
               sprecata e una barriera in meno all’accesso allo sport. Facciamo funzionare come
@@ -238,31 +236,24 @@ function MissionVision() {
             </p>
           </div>
 
-          {/* Visione — dichiarata come direzione, non come funzione attiva */}
+          {/* Direzione — i dati che lo scambio produce; il secondo paragrafo è un
+              beneficio dal SECONDO anno, non immediato */}
           <div className="rounded-2xl border-[1.5px] border-eco bg-ink p-6 text-paper lg:p-8">
             <span className="inline-flex items-center gap-2 rounded-md bg-eco px-2.5 py-1 text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.08em] text-white">
-              Direzione futura
+              Dove porta
             </span>
             <h2 className="mt-3 text-[24px] leading-tight text-paper sm:text-[28px]">
-              La nostra visione
+              Dati che il movimento può usare
             </h2>
             <p className="mt-4 text-[16px] leading-relaxed text-[#c9c8c2] lg:text-[19px]">
-              renova nasce come scambio, ma guarda a qualcosa di più ambizioso: fare della
-              sostenibilità un vantaggio concreto per ogni attore che entra nella rete — non un
-              dovere da assolvere, ma una convenienza.
+              Ogni scambio concluso lascia un dato: un capo rimesso in circolo, un risparmio per
+              una famiglia, una stima di CO₂ e acqua evitate. Sommati, scambio per scambio e con
+              un metodo pubblico, diventano indicatori che una società può usare nella propria
+              comunicazione e che il movimento può riportare nei propri report di sostenibilità.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-[#c9c8c2] lg:text-[19px]">
-              Immaginiamo una rete in cui chi rimette in circolo il proprio materiale riceve
-              qualcosa in cambio: dagli sconti dei partner fino a borse che alleggeriscono il
-              costo dello sport. Una rete in cui il club che si impegna sul serio trova in
-              quell’impegno una leva per attrarre sponsor e sostegno; in cui l’azienda che
-              collabora dà alle proprie iniziative di sostenibilità una sostanza misurabile, fatta
-              di dati e non di dichiarazioni; in cui gli enti del terzo settore ampliano il
-              proprio raggio d’azione digitalizzando la rete che già animano.
-            </p>
-            <p className="mt-4 text-[16px] leading-relaxed text-[#c9c8c2] lg:text-[19px]">
-              È un obiettivo che si raggiunge in un solo modo: costruendo, un nodo alla volta,
-              una rete in cui la sostenibilità conviene a chi la pratica.
+              Dopo una stagione di dati, la società sa anche quanto materiale torna in circolo e
+              può tenerne conto quando pianifica gli acquisti della stagione successiva.
             </p>
           </div>
         </div>

@@ -13,7 +13,7 @@ import { anello, useRagnatela, type Punto } from './ragnatela'
    una porta sola da spingere.
 
    L'impianto (misura della scena, bracci, anello) sta in `ragnatela.ts`, in
-   comune con la ragnatela della rete di /collabora.
+   (in passato condiviso anche con la ragnatela di /collabora, rimossa).
    ────────────────────────────────────────────────────────────────────────── */
 
 /**

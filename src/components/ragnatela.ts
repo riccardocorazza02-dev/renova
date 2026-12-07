@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 /* ──────────────────────────────────────────────────────────────────────────
-   IMPIANTO CONDIVISO DELLE RAGNATELE del sito — la scena interattiva usata
-   dalla home (`RagnatelaSito`: le quattro pagine) e da /collabora
-   (`RagnatelaRete`: gli attori della rete).
+   IMPIANTO DELLA RAGNATELA del sito — la scena interattiva usata dalla home
+   (`RagnatelaSito`: le quattro pagine). Era condiviso con la ragnatela degli
+   attori della rete di /collabora, rimossa col sito verticale sul calcio.
 
    Le posizioni dei nodi sono in PERCENTUALE della scena (due set, mobile e
    desktop); un ResizeObserver misura la scena in pixel e i bracci vengono
